@@ -1,15 +1,43 @@
-# csuf-cpsc-411-fa26-appproject
+# idio-book
 
-## Osvaldo Ramirez
+## by: Osvaldo Ramirez
 
-# App: Language Learning App
+## idio-book is a language learning app
 
-### with a focus of only 2-3 languages
+### currently features 3 languages
+- English
+- Spanish
+- Japanese
 
-Includes lessons, dictionary, stats, a word of the day, and more to come.
+#### It includes basic starter lessons with more categories to come for the final submission, a dictionary, stats, flashcards.
+#### 4 Screens
+- A Dictionary handled by FreeDictionaryAPI, Jisho, Wiktionary
+- Starter Lessons
+- Flashcards which can be created from searched words and lessons
+- A progress page to view all cprogress completed within the app.
 
-So far:
-
+## -- Dictionary --
 <p align="center">
-  <img src="images/hello.png" width="250" alt="Checkpoint 2"
+  <img src="images/Dictionary_EN.png" width="350" alt="English Search"
+  <img src="images/Dictionary_ES.png" width="350" alt="Spanish Search"
+  <img src="images/Dictionary_JP.png" width="350" alt="Japanese Search"
+</p>
+
+
+## -- Starter Lessons --
+<p align="center">
+  <img src="images/Lessons_ES.png" width="350" alt="Spanish Lesson"
+  <img src="images/Lessons_ES2.png" width="350" alt="Spanish Lesson"
+  <img src="images/Lessons_ES3.png" width="350" alt="Spanish Lesson"
+</p>
+
+## -- Practice/Flashcards --
+<p align="center">
+  <img src="images/Practice_ES.png" width="350" alt="Spanish Flashcard"
+  <img src="images/Practice_ES2.png" width="350" alt="Spanish Flashcard"
+</p>
+
+## -- Progress Page --
+<p align="center">
+  <img src="images/ProgressStats.png" width="350" alt="Progress Page"
 </p>
