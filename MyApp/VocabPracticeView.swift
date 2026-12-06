@@ -150,6 +150,7 @@ struct VocabPracticeView: View {
 struct StudyView: View {
     @State private var queue: [SavedWord]
     @State private var flipped = false
+    @EnvironmentObject var progress: LessonProgressStore
 
     init(deck: [SavedWord]) {
         _queue = State(initialValue: deck)
@@ -249,11 +250,13 @@ struct StudyView: View {
 
     // MARK: - Actions
     func gotIt() {
+        if let card = queue.first { progress.recordReview(wordID: card.id, gotIt: true) }
         advance { queue.removeFirst() }
     }
 
     func again() {
-        advance { queue.append(queue.removeFirst()) }   // goes to the back of the line
+        if let card = queue.first { progress.recordReview(wordID: card.id, gotIt: false) }
+        advance { queue.append(queue.removeFirst()) }
     }
 
     // Resets the flip without animating, so the next card doesn't flash its answer
@@ -270,4 +273,5 @@ struct StudyView: View {
 #Preview {
     VocabPracticeView()
         .environmentObject(VocabStore())
+        .environmentObject(LessonProgressStore())
 }

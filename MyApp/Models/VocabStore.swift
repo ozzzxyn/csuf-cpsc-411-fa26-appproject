@@ -59,6 +59,10 @@ class VocabStore: ObservableObject {
         words.removeAll { $0.id == word.id }
         save()
     }
+    func removeAll() {
+        words.removeAll()
+        save()
+    }
 
     private func save() {
         if let data = try? JSONEncoder().encode(words) {

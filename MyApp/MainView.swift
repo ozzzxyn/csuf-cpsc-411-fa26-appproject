@@ -17,7 +17,7 @@ struct MainView: View {
                 .tabItem {
                     Label("Practice", systemImage: "checkmark.circle")
                 }
-            ProgressView()
+            ProgressTabView()
                 .tabItem {
                     Label("Progress", systemImage: "chart.bar")
                 }
@@ -27,4 +27,6 @@ struct MainView: View {
 
 #Preview {
     MainView()
+        .environmentObject(VocabStore())
+        .environmentObject(LessonProgressStore())
 }
