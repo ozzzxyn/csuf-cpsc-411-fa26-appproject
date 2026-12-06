@@ -18,26 +18,26 @@
 
 ## -- Dictionary --
 <p align="center">
-  <img src="images/Dictionary_EN.png" width="350" alt="English Search"
-  <img src="images/Dictionary_ES.png" width="350" alt="Spanish Search"
-  <img src="images/Dictionary_JP.png" width="350" alt="Japanese Search"
+  <img src="images/Dictionary_EN.png" width="350" alt="English Search">
+  <img src="images/Dictionary_ES.png" width="350" alt="Spanish Search">
+  <img src="images/Dictionary_JP.png" width="350" alt="Japanese Search">
 </p>
 
 
 ## -- Starter Lessons --
 <p align="center">
-  <img src="images/Lessons_ES.png" width="350" alt="Spanish Lesson"
-  <img src="images/Lessons_ES2.png" width="350" alt="Spanish Lesson"
-  <img src="images/Lessons_ES3.png" width="350" alt="Spanish Lesson"
+  <img src="images/Lessons_ES.png" width="350" alt="Spanish Lesson">
+  <img src="images/Lessons_ES2.png" width="350" alt="Spanish Lesson">
+  <img src="images/Lessons_ES3.png" width="350" alt="Spanish Lesson">
 </p>
 
 ## -- Practice/Flashcards --
 <p align="center">
-  <img src="images/Practice_ES.png" width="350" alt="Spanish Flashcard"
-  <img src="images/Practice_ES2.png" width="350" alt="Spanish Flashcard"
+  <img src="images/Practice_ES.png" width="350" alt="Spanish Flashcard">
+  <img src="images/Practice_ES2.png" width="350" alt="Spanish Flashcard">
 </p>
 
 ## -- Progress Page --
 <p align="center">
-  <img src="images/ProgressStats.png" width="350" alt="Progress Page"
+  <img src="images/ProgressStats.png" width="350" alt="Progress Page">
 </p>
