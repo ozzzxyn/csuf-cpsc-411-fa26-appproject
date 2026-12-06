@@ -1,34 +1,19 @@
 import SwiftUI
 
-// MARK: - API models
-struct Entry: Codable {
-    let word: String
-    let phonetic: String?
-    let meanings: [Meaning]
-}
-
-struct Meaning: Codable {
-    let partOfSpeech: String
-    let definitions: [Definition]
-}
-
-struct Definition: Codable {
-    let definition: String
-    let example: String?
-}
-
-// MARK: - View
 struct ContentView: View {
     @EnvironmentObject var store: VocabStore
 
-    @State private var word = "hello"
+    @State private var word = Language.english.sampleWord
     @State private var language: Language = .english
-    @State private var entries: [Entry] = []
+    @State private var result: LookupResult?
     @State private var errorMessage: String?
     @State private var rawJSON = ""
 
     var urlString: String {
-        "https://api.dictionaryapi.dev/api/v2/entries/\(language.rawValue)/\(word)"
+        guard let url = DictionaryService.endpoint(for: word, language: language) else {
+            return "(enter a word)"
+        }
+        return url.absoluteString.removingPercentEncoding ?? url.absoluteString
     }
 
     var body: some View {
@@ -44,7 +29,9 @@ struct ContentView: View {
 
                     TextField("Enter a word", text: $word)
                         .textFieldStyle(.roundedBorder)
-                        .autocapitalization(.none)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .onSubmit { Task { await fetchWord() } }
 
                     Button("Look up word") {
                         Task { await fetchWord() }
@@ -64,9 +51,7 @@ struct ContentView: View {
                         Text(errorMessage).foregroundColor(.red)
                     }
 
-                    if !entries.isEmpty {
-                        resultsSection
-                    }
+                    resultsSection
 
                     if !rawJSON.isEmpty {
                         Divider()
@@ -80,42 +65,29 @@ struct ContentView: View {
             }
             .navigationTitle("Explore")
             .onChange(of: language) {
-                entries = []
+                word = language.sampleWord
+                result = nil
                 rawJSON = ""
                 errorMessage = nil
             }
         }
     }
 
-    // One part of speech + its first definition + a Save button
-
-    // MARK: - API call
-    
-    // All meanings from the API response, flattened into one list
-    var combinedMeanings: [SavedMeaning] {
-        entries.flatMap { entry in
-            entry.meanings.compactMap { meaning in
-                guard let def = meaning.definitions.first else { return nil }
-                return SavedMeaning(partOfSpeech: meaning.partOfSpeech,
-                                    definition: def.definition,
-                                    example: def.example)
-            }
-        }
-    }
-
+    // MARK: - Results + Save button
     @ViewBuilder
     var resultsSection: some View {
-        if let first = entries.first {
-            let phonetic = entries.compactMap { $0.phonetic }.first
-            let saved = store.isSaved(word: first.word, language: language.rawValue)
+        if let result {
+            let saved = store.isSaved(word: result.word, language: language.rawValue)
 
-            Text("\(first.word)  \(phonetic ?? "")")
+            Text("\(result.word)  \(result.reading ?? "")")
                 .font(.title2)
 
-            ForEach(combinedMeanings.indices, id: \.self) { i in
-                let m = combinedMeanings[i]
+            ForEach(result.meanings.indices, id: \.self) { i in
+                let m = result.meanings[i]
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(m.partOfSpeech).italic()
+                    if !m.partOfSpeech.isEmpty {
+                        Text(m.partOfSpeech).italic()
+                    }
                     Text("• \(m.definition)")
                     if let example = m.example {
                         Text("Example: \(example)")
@@ -126,10 +98,10 @@ struct ContentView: View {
             }
 
             Button {
-                store.add(SavedWord(word: first.word,
+                store.add(SavedWord(word: result.word,
                                     language: language.rawValue,
-                                    phonetic: phonetic,
-                                    meanings: combinedMeanings))
+                                    phonetic: result.reading,
+                                    meanings: result.meanings))
             } label: {
                 Label(saved ? "Saved to vocabulary" : "Save to vocabulary",
                       systemImage: saved ? "checkmark.circle.fill" : "plus.circle")
@@ -138,27 +110,28 @@ struct ContentView: View {
             .disabled(saved)
         }
     }
+
     // MARK: - API call
     func fetchWord() async {
         errorMessage = nil
-        let trimmed = word.trimmingCharacters(in: .whitespaces)
+        result = nil
+        rawJSON = ""
 
-        // Percent-encoding matters for Japanese characters in the URL
-        guard !trimmed.isEmpty,
-              let encoded = trimmed.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
-              let url = URL(string: "https://api.dictionaryapi.dev/api/v2/entries/\(language.rawValue)/\(encoded)")
-        else {
-            errorMessage = "Please enter a valid word."
+        let requestedLanguage = language
+        guard let url = DictionaryService.endpoint(for: word, language: requestedLanguage) else {
+            errorMessage = "Please enter a word."
             return
         }
 
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let data = try await DictionaryService.fetch(url)
+            guard requestedLanguage == language else { return }   // user switched tabs mid-request
             rawJSON = prettyPrint(data)
-            entries = try JSONDecoder().decode([Entry].self, from: data)
+            result = try DictionaryService.parse(data, word: word, language: requestedLanguage)
+        } catch let error as LookupError {
+            errorMessage = error.errorDescription
         } catch {
-            entries = []
-            errorMessage = "Word not found or request failed."
+            errorMessage = "Request failed. Check your internet connection."
         }
     }
 
@@ -171,8 +144,6 @@ struct ContentView: View {
         return string
     }
 }
-
-
 
 #Preview {
     ContentView()

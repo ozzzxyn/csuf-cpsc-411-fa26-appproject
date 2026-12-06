@@ -9,11 +9,11 @@ import SwiftUI
 
 // Placeholder icons: change the string names later (same SF Symbols library)
 extension Language {
-    var icon: String {
+    var badge: String {
         switch self {
-        case .english:  return "questionmark.circle"
-        case .spanish:  return "questionmark.circle"
-        case .japanese: return "questionmark.circle"
+        case .english:  return "EN"
+        case .spanish:  return "ES"
+        case .japanese: return "日本"
         }
     }
 }
@@ -86,16 +86,15 @@ struct VocabPracticeView: View {
             }
         } label: {
             VStack(spacing: 6) {
-                Image(systemName: lang.icon)
-                    .font(.system(size: size * 0.4))
+                Text(lang.badge)
+                    .font(.system(size: size * 0.38, weight: .bold))
+                    .minimumScaleFactor(0.5)
                     .frame(width: size, height: size)
                     .foregroundStyle(selected == lang ? Color.white : Color.accentColor)
                     .background(
                         Circle().fill(selected == lang ? Color.accentColor
                                                        : Color.accentColor.opacity(0.15))
                     )
-                Text(lang.name)
-                    .font(.caption).bold()
             }
         }
         .buttonStyle(.plain)
