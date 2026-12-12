@@ -7,6 +7,7 @@
 
 ### Setup
 1. Git clone this respository with "https://github.com/ozzzxyn/csuf-cpsc-411-fa26-appproject.git"
+  1. Alternative: Download the repository zip [here](https://github.com/ozzzxyn/csuf-cpsc-411-fa26-appproject/archive/refs/heads/main.zip)
 2. Open XCode and choose to open the cloned project folder from the repository.
 
 
