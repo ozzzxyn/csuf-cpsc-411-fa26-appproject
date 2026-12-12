@@ -1,5 +1,3 @@
-# idio-book - by: Osvaldo Ramirez
-
 <h1>
   <img src="images/bookicon.png" width="48" height="48" align="center">
   idio-book - by: Osvaldo Ramirez
