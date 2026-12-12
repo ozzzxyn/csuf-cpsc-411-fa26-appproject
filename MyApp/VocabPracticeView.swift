@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// Placeholder icons: change the string names later (same SF Symbols library)
 extension Language {
     var badge: String {
         switch self {

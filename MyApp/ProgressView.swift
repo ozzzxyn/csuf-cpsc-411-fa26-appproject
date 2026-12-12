@@ -209,10 +209,20 @@ struct ProgressSettingsView: View {
     }
 
     @State private var pending: PendingAction?
+    @AppStorage("appearance") private var appearance = "system"
 
     var body: some View {
         NavigationStack {
             Form {
+                //adds these settings for dark mode
+                Section("Appearance") {
+                    Picker("Theme", selection: $appearance) {
+                        Text("System").tag("system")
+                        Text("Light").tag("light")
+                        Text("Dark").tag("dark")
+                    }
+                    .pickerStyle(.segmented)
+                }
                 Section {
                     Button("Reset study progress", role: .destructive) {
                         pending = .resetProgress
