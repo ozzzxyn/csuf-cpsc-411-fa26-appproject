@@ -5,6 +5,11 @@
 
 ## idio-book is a language learning app
 
+### Setup
+1. Git clone this respository with "https://github.com/ozzzxyn/csuf-cpsc-411-fa26-appproject.git"
+2. Open XCode and choose to open the cloned project folder from the repository.
+
+
 ### currently features 3 languages
 - English
 - Spanish
