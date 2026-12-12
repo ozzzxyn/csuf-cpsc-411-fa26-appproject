@@ -38,10 +38,10 @@ struct ContentView: View {
                     }
                     .buttonStyle(.borderedProminent)
 
-                    // These two lines are what your screenshot needs to show
-                    Text("Method: GET").bold()
-                    Text("Endpoint: \(urlString)")
-                        .font(.caption)
+                    // Displays what the API is requesting
+                    //Text("Method: GET").bold()
+                    //Text("Endpoint: \(urlString)")
+                        //.font(.caption)
 
                     Text("Saved words: \(store.words.count)")
                         .font(.caption)
@@ -55,10 +55,12 @@ struct ContentView: View {
 
                     if !rawJSON.isEmpty {
                         Divider()
-                        Text("Raw JSON response").bold()
+                        //Displays the JSON response from the API (for debugging)
+                        /*Text("Raw JSON response").bold()
                         Text(rawJSON)
                             .font(.system(.caption2, design: .monospaced))
                             .textSelection(.enabled)
+                         */
                     }
                 }
                 .padding()
