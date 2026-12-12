@@ -1,6 +1,9 @@
-# idio-book
+# idio-book - by: Osvaldo Ramirez
 
-## by: Osvaldo Ramirez
+<h1>
+  <img src="images/bookicon.png" width="48" height="48" align="center">
+  idio-book - by: Osvaldo Ramirez
+</h1>
 
 ## idio-book is a language learning app
 
@@ -9,7 +12,7 @@
 - Spanish
 - Japanese
 
-#### It includes basic starter lessons with more categories to come for the final submission, a dictionary, stats, flashcards.
+#### It includes basic starter lessons with 4 categories (at this scale), a dictionary, stats, flashcards.
 #### 4 Screens
 - A Dictionary handled by FreeDictionaryAPI, Jisho, Wiktionary
 - Starter Lessons
@@ -26,7 +29,7 @@
 
 ## -- Starter Lessons --
 <p align="center">
-  <img src="images/Lessons_ES.png" width="350" alt="Spanish Lesson">
+  <img src="images/Lessons_ESfinal.png" width="350" alt="Spanish Lesson">
   <img src="images/Lessons_ES2.png" width="350" alt="Spanish Lesson">
   <img src="images/Lessons_ES3.png" width="350" alt="Spanish Lesson">
 </p>
@@ -40,4 +43,9 @@
 ## -- Progress Page --
 <p align="center">
   <img src="images/ProgressStats.png" width="350" alt="Progress Page">
+</p>
+
+## -- Settings --
+<p align="center">
+  <img src="images/Settings.png" width="350" alt="Progress Page">
 </p>
