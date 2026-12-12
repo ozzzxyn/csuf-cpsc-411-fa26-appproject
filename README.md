@@ -10,8 +10,13 @@
   1. Alternative: Download the repository zip [here](https://github.com/ozzzxyn/csuf-cpsc-411-fa26-appproject/archive/refs/heads/main.zip)
 2. Open XCode and choose to open the cloned project folder from the repository.
 
+## APIs being used:
+Free Dictionary API - https://dictionaryapi.dev/
+Jisho API - https://jisho.org/about
+Wiktionary API - https://publicapi.dev/wiktionary-api
+All 3 of these are all public and free that don’t need any keys or logins.
 
-### currently features 3 languages
+### Currently features 3 languages
 - English
 - Spanish
 - Japanese
